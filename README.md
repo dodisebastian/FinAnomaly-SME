@@ -10,6 +10,19 @@ Can a smaller review queue hide more errors? This offline school prototype compa
 
 [Teacher guide in Romanian and English](FinAnomaly_Teacher_Guide.pdf) · [Notebook observations](Notebook_observations.pdf)
 
+## Timed review | 24 December 2026
+
+[Eight trial results (CSV)](Review_results.csv)
+
+| Review mode | Mean per list | Median per list | Fully correct lists |
+| --- | ---: | ---: | ---: |
+| Manual | 14.27 s | 2.22 s | 0 of 4 |
+| Assisted | 4.37 s | 4.30 s | 4 of 4 |
+
+In this later session, each list contained 18 payments and two duplicates. Both selections had to match the key. The reviewer selected the correct rows with hints in all four assisted lists. The first manual list took 51.097 seconds, nearly 90% of all manual time. The median was longer with hints. With no fully correct manual list, these trials cannot establish time savings at equal accuracy or validate the monthly savings estimate.
+
+This supplement preserves the recorded selections and times without device timestamps. The data cannot establish who operated the browser. Sebastian reports completing the eight timed lists himself, with the built-in hints in the assisted condition. He used offline browser scripts for functional checks. ChatGPT helped draft the prediction, ran the 3-to-6-hour Economics example and helped write the observations, code explanation and interpretation. The signed clarification stays in the private teacher copy.
+
 ## Project documents
 
 | Explore | Materials |
