@@ -365,19 +365,26 @@ function normalize(rows){
   if(r.length!==h.length)throw Error('Check column count in row '+(i+2)+'. Quote amounts containing the CSV delimiter.');
   let [raw,s,id,v]=ix.map(j=>String(r[j]??'').trim()),d=date(raw),n=money(v);
   if(cur>=0&&String(r[cur]).trim().toUpperCase()!==currency)throw Error('Mixed currencies in row '+(i+2)+'. Split the file first.');
-  if(!d||!n||!norm(s)||!norm(id)||id.length>120||s.length>240)throw Error('Check the date, supplier, invoice and positive amount in row '+(i+2)+'.');
-  return {d,s,id,x:n/100,key:JSON.stringify([norm(s),norm(id),n])}
+  if(!d||!n||!norm(s)||!normInvoice(id)||id.length>120||s.length>240)throw Error('Check the date, supplier, invoice and positive amount in row '+(i+2)+'.');
+  return {d,s,id,x:n/100,key:JSON.stringify([norm(s),normInvoice(id),n])}
  });return {records,currency}
+}
+function normInvoice(s) {
+    return s.normalize('NFKC')
+        .toLowerCase()
+        .split(/(?<=\d)[\s_./\u2010-\u2015-]+(?=\d)/)
+        .map(norm)
+        .join('/');
 }
 // Only adjacent swaps qualify as typo candidates. Adjacent serial numbers are often legitimate.
 function duplicates(rows){
  let known=new Map;
  return rows.map((r,i)=>{
-  let inv=norm(r.id),prefix=JSON.stringify([norm(r.s),Math.round(100*r.x)]),key=prefix+inv,idx=known.get(key),kind='';
+  let inv=normInvoice(r.id),prefix=JSON.stringify([norm(r.s),Math.round(100*r.x)]),key=prefix+inv,idx=known.get(key),kind='';
   if(idx!==undefined)kind=rows[idx].id===r.id&&rows[idx].s===r.s?'Exact repeat':'Formatting variant';
-  else if(inv.length>=5){
+  else if(inv.replace(/\//g,'').length>=5){
    for(let j=1;j<inv.length;j++){
-    if(inv[j]===inv[j-1])continue;
+    if(inv[j]===inv[j-1]||inv[j]==='/'||inv[j-1]==='/')continue;
     const alt=inv.slice(0,j-1)+inv[j]+inv[j-1]+inv.slice(j+1);
     let prev=known.get(prefix+alt);if(prev!==undefined&&Math.abs(Date.parse(r.d)-Date.parse(rows[prev].d))<=30*86400000){idx=prev;kind='Possible transposition';break}
    }

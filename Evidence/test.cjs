@@ -11,4 +11,30 @@ let rows=A.normalize([h,base,['18.01.2026','Shop','FA-103','600.25']]).records;
 assert.deepEqual(A.features(rows)[0],[Math.log(1200.5),Math.log(2),Math.log1p(2),Math.log1p(1)]);
 assert.deepEqual(A.features(rows)[1],[Math.log(600.25),0,0,0]);
 assert.deepEqual(A.review(rows,5).flags,[false,false]);console.log('PASS parsing, dates, duplicates, negatives, currency, prior supplier features and tiny imports')
+// AI-assisted invoice separator regression tests.
+assert.equal(pair('1/12'), '');
+
+function invoicePair(first, second) {
+    const records = A.normalize([
+        h,
+        ['2026-01-20', 'Shop', first, '1200.50'],
+        ['2026-01-21', 'Shop', second, '1200.50']
+    ]).records;
+
+    return A.duplicates(records)[1].kind;
+}
+
+for (const sep of ['/', '-', '.', '_', ' ', '\u2013', '\u2014']) {
+    assert.equal(
+        invoicePair('1' + sep + '12', '11' + sep + '2'),
+        ''
+    );
+}
+
+assert.equal(invoicePair('1/12', '1 / 12'), 'Formatting variant');
+assert.equal(invoicePair('1/12', '1-12'), 'Formatting variant');
+assert.equal(invoicePair('AB1/23', 'AB12/3'), '');
+assert.equal(invoicePair('1/12', '112'), '');
+
+console.log('PASS invoice separator regression tests');
 
