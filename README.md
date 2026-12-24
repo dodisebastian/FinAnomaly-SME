@@ -10,7 +10,18 @@ Can a smaller review queue hide more errors? This offline school prototype compa
 
 [Teacher guide in Romanian and English](FinAnomaly_Teacher_Guide.pdf) · [Notebook observations](Notebook_observations.pdf)
 
-## New participant study
+## Participant study results
+
+Three volunteers each reviewed eight 18-row lists ([report](Evidence/Human_Study/REPORT.md) · [results CSV](Evidence/Human_Study/results.csv) · [original exports](Evidence/Human_Study)).
+
+| Review mode | Mean per list | Median per list | Repeats found | Fully correct lists |
+| --- | ---: | ---: | ---: | ---: |
+| Manual | 9.19 s | 10.22 s | 3 of 24 | 0 of 12 |
+| Assisted | 5.08 s | 4.34 s | 24 of 24 | 12 of 12 |
+
+The assisted mean was 44.8% lower, but **this is not a measured time saving**: manual accuracy was about what random picking would give. The sample is small, one interruption was recorded, and the status of the practice rounds is disputed (see the report). [Who did what, including AI help](AI_CONTRIBUTIONS.md).
+
+## Run the study again
 
 [Open the timed study](https://dodisebastian.github.io/FinAnomaly-SME/Review_Study.html) · [Download the standalone HTML](https://github.com/dodisebastian/FinAnomaly-SME/raw/refs/heads/main/Review_Study.html)
 
@@ -19,7 +30,7 @@ Can a smaller review queue hide more errors? This offline school prototype compa
 3. Save the CSV and JSON files after each session. On one device, use Back to start for the next volunteer. Across devices, import the JSON files together. Repeated session IDs are skipped. A session ID cannot establish who participated.
 4. Compare the mean, median and fully correct lists for each participant. Report all attempts. The interruption count in the CSV is repeated per session, so count it once per ID. The timer includes selection and scrolling. Switching away interrupts a list and discards its time. No results are sent to GitHub.
 
-The task measures selection with reliable hints on synthetic lists. It cannot establish the monthly cost of professional invoice review. Keep new exports separate from the earlier study below. No new participant data are bundled here.
+The task measures selection with reliable hints on synthetic lists. It cannot establish the monthly cost of professional invoice review. Keep new exports separate from the results above and the earlier study below.
 
 For a software check, run `node study-qa.cjs` with Playwright and Google Chrome installed. The test uses an isolated offline browser. It checks generated answers, interrupted sessions, exports and imports. All automated timings are discarded.
 
@@ -67,6 +78,14 @@ In a copy of Evidence run `node simulated-review.cjs` to regenerate the CSVs wit
 | Mean planted errors found in 50 reviews | 5.89 | 2.76 | **9.34** |
 | Total planted errors caught at fixed cutoffs | **4,340** | 2,887 | 1,310 |
 | Total planted errors missed at fixed cutoffs | **533** | 1,986 | 3,563 |
+
+The ranking advantage appears only in the 15% condition. With fewer extra large purchases, the amount rule found more planted errors in 50 reviews ([source](Evidence/budget.json)):
+
+| Extra large purchases | Amount rule | Isolation Forest | Hybrid |
+| --- | ---: | ---: | ---: |
+| 0% | **46.30** | 25.14 | 37.77 |
+| 5% | **15.16** | 12.85 | 14.15 |
+| 15% | 5.89 | 2.76 | **9.34** |
 
 All three methods saw the same 100 simulated ledgers. Ranking and applying a cutoff answer different questions. Prioritising a short list helped in this condition, while the combined false alarm and recall target failed.
 
