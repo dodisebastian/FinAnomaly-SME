@@ -1,20 +1,24 @@
 # FinAnomaly SME
 
+**Dodi Sebastian | Class 12F | Liceul Orizont, Filiala Durlești**
+
 **Project 18, Benford’s Law & ML Accounting Fraud/Error Auditor**
 
 Can a smaller review queue hide more errors? This offline school prototype compares three detectors and separately tests a supplier-aware ranking. It never sends payments. The demonstration uses fictional records. The additional validation CSV contains a transformed public extract in GBP.
 
-[**Launch the demo**](https://cnd99.github.io/FinAnomaly-SME/FinAnomaly%20SME.html) · [Download the offline project](https://github.com/CND99/FinAnomaly-SME/archive/refs/heads/main.zip) · [Architecture](Architecture.pdf) · [Public data](DATA.md) · [Revision history](https://github.com/CND99/FinAnomaly-SME/commits/main/)
+[**Launch the demo**](https://dodisebastian.github.io/FinAnomaly-SME/FinAnomaly%20SME.html) · [Download the offline project](https://github.com/dodisebastian/FinAnomaly-SME/raw/refs/heads/main/FinAnomaly_Sebastian_Submission.zip) · [Architecture](Architecture.pdf) · [Public data](DATA.md) · [Revision history](https://github.com/dodisebastian/FinAnomaly-SME/commits/main/)
+
+[Teacher guide in Romanian and English](FinAnomaly_Teacher_Guide.pdf) · [Notebook observations](Notebook_observations.pdf)
 
 ## Project documents
 
 | Explore | Materials |
 | --- | --- |
-| Overview | [Start](Public/Start.pdf) · [Abstract](Public/Abstract.pdf) · [A0 poster](Public/FinAnomaly_Poster_A0.pdf) |
-| Research | [Research plan](Public/Research_plan.pdf) · [Paper and follow-up](Public/Research_paper.pdf) · [Technical analysis](Public/Technical_analysis.pdf) |
+| Overview | [Start](FinAnomaly_Teacher_Guide.pdf) · [Abstract](Abstract.pdf) · [A0 poster](FinAnomaly_Poster_A0.pdf) |
+| Research | [Research plan](Public/Research_plan.pdf) · [Paper and follow-up](Research%20paper.pdf) · [Technical analysis](Public/Technical_analysis.pdf) |
 | Visuals | [Visual annex](Public/Visual_annex.pdf) · [Comparisons](Public/Visual_comparisons.pdf) |
 | Demonstration | [Illustrated guide](Public/FinAnomaly_How_To.pdf) · [English and Romanian pitch](Public/Bilingual_pitch.pdf) · [Defence guide](Public/Defence_Guide.pdf) |
-| Verification | [Laboratory logbook](Public/Laboratory_logbook.pdf) · [Optional timed practice](https://cnd99.github.io/FinAnomaly-SME/Public/Test_Lab.html) |
+| Verification | [Laboratory logbook](Laboratory%20logbook.pdf) · [Optional timed practice](https://dodisebastian.github.io/FinAnomaly-SME/Public/Test_Lab.html) |
 
 The simulation report is complete without a signature. The timed notebook is optional practice for a separate human review. Keep any personal results local and never upload real invoices here.
 
