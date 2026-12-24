@@ -10,6 +10,19 @@ Can a smaller review queue hide more errors? This offline school prototype compa
 
 [Teacher guide in Romanian and English](FinAnomaly_Teacher_Guide.pdf) · [Notebook observations](Notebook_observations.pdf)
 
+## New participant study
+
+[Open the timed study](https://dodisebastian.github.io/FinAnomaly-SME/Review_Study.html) · [Download the standalone HTML](https://github.com/dodisebastian/FinAnomaly-SME/raw/refs/heads/main/Review_Study.html)
+
+1. Recruit at least three different volunteers. Give each person one session, on the same device if possible. Use one tab. Keep the instructions and screen size consistent.
+2. Start with untimed practice. Each session has eight new 18-row lists, four manual and four assisted. Select the two later occurrences. The first mode alternates on the same device. Separate devices randomise the first mode.
+3. Save the CSV and JSON files after each session. On one device, use Back to start for the next volunteer. Across devices, import the JSON files together. Repeated session IDs are skipped. A session ID cannot establish who participated.
+4. Compare the mean, median and fully correct lists for each participant. Report all attempts. The interruption count in the CSV is repeated per session, so count it once per ID. The timer includes selection and scrolling. Switching away interrupts a list and discards its time. No results are sent to GitHub.
+
+The task measures selection with reliable hints on synthetic lists. It cannot establish the monthly cost of professional invoice review. Keep new exports separate from the earlier study below. No new participant data are bundled here.
+
+For a software check, run `node study-qa.cjs` with Playwright and Google Chrome installed. The test uses an isolated offline browser. It checks generated answers, interrupted sessions, exports and imports. All automated timings are discarded.
+
 ## Timed review | 24 December 2026
 
 [Contribution statement in Romanian](Clarificare_publica.pdf) · [Eight trial results (CSV)](Review_results.csv)
