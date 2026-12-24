@@ -68,6 +68,14 @@ In a copy of Evidence run `node simulated-review.cjs` to regenerate the CSVs wit
 | Total planted errors caught at fixed cutoffs | **4,340** | 2,887 | 1,310 |
 | Total planted errors missed at fixed cutoffs | **533** | 1,986 | 3,563 |
 
+The ranking advantage appears only in the 15% condition. With fewer extra large purchases, the amount rule found more planted errors in 50 reviews ([source](Evidence/budget.json)):
+
+| Extra large purchases | Amount rule | Isolation Forest | Hybrid |
+| --- | ---: | ---: | ---: |
+| 0% | **46.30** | 25.14 | 37.77 |
+| 5% | **15.16** | 12.85 | 14.15 |
+| 15% | 5.89 | 2.76 | **9.34** |
+
 All three methods saw the same 100 simulated ledgers. Ranking and applying a cutoff answer different questions. Prioritising a short list helped in this condition, while the combined false alarm and recall target failed.
 
 ## A separate test with public amounts
