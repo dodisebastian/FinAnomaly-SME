@@ -16,6 +16,8 @@ function date(d){
  return d
 }
 function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[\s_./\u2010-\u2015-]+/g,'')}
+// In invoice numbers, a separator between two digits is kept as '/', so 1/12 and 11/2 stay different.
+function invoiceNorm(s){return s.normalize('NFKC').split(/(?<=\d)[\s_./\u2010-\u2015-]+(?=\d)/).map(norm).join('/')}
 function normalize(rows){
  const h=rows[0].map(x=>x.trim().toLowerCase()),ix=['date','supplier','invoice','amount'].map(k=>h.indexOf(k)),cur=h.indexOf('currency');
  if(new Set(h).size!==h.length||ix.includes(-1)||rows.length<2||rows.length>20001)throw Error('Use four required columns and 1 to 20,000 payments.');
@@ -26,18 +28,18 @@ function normalize(rows){
   let [raw,s,id,v]=ix.map(j=>String(r[j]??'').trim()),d=date(raw),n=money(v);
   if(cur>=0&&String(r[cur]).trim().toUpperCase()!==currency)throw Error('Mixed currencies in row '+(i+2)+'. Split the file first.');
   if(!d||!n||!norm(s)||!norm(id)||id.length>120||s.length>240)throw Error('Check the date, supplier, invoice and positive amount in row '+(i+2)+'.');
-  return {d,s,id,x:n/100,key:JSON.stringify([norm(s),norm(id),n])}
+  return {d,s,id,x:n/100,key:JSON.stringify([norm(s),invoiceNorm(id),n])}
  });return {records,currency}
 }
 // Only adjacent swaps qualify as typo candidates. Adjacent serial numbers are often legitimate.
 function duplicates(rows){
  let known=new Map;
  return rows.map((r,i)=>{
-  let inv=norm(r.id),prefix=JSON.stringify([norm(r.s),Math.round(100*r.x)]),key=prefix+inv,idx=known.get(key),kind='';
+  let inv=invoiceNorm(r.id),prefix=JSON.stringify([norm(r.s),Math.round(100*r.x)]),key=prefix+inv,idx=known.get(key),kind='';
   if(idx!==undefined)kind=rows[idx].id===r.id&&rows[idx].s===r.s?'Exact repeat':'Formatting variant';
-  else if(inv.length>=5){
+  else if(inv.replaceAll('/','').length>=5){
    for(let j=1;j<inv.length;j++){
-    if(inv[j]===inv[j-1])continue;
+    if(inv[j]===inv[j-1]||inv[j]==='/'||inv[j-1]==='/')continue;
     const alt=inv.slice(0,j-1)+inv[j]+inv[j-1]+inv.slice(j+1);
     let prev=known.get(prefix+alt);if(prev!==undefined&&Math.abs(Date.parse(r.d)-Date.parse(rows[prev].d))<=30*86400000){idx=prev;kind='Possible transposition';break}
    }

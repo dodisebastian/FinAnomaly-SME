@@ -12,3 +12,13 @@ assert.deepEqual(A.features(rows)[0],[Math.log(1200.5),Math.log(2),Math.log1p(2)
 assert.deepEqual(A.features(rows)[1],[Math.log(600.25),0,0,0]);
 assert.deepEqual(A.review(rows,5).flags,[false,false]);console.log('PASS parsing, dates, duplicates, negatives, currency, prior supplier features and tiny imports')
 
+
+// Separators between digits carry meaning; elsewhere they are formatting.
+const match=(first,second)=>A.duplicates(A.normalize([h,['20.01.2026','Shop',first,'10'],['21.01.2026','Shop',second,'10']]).records)[1].kind;
+assert.equal(match('1/12','11/2'),'');assert.equal(match('1/12','112'),'');
+for(const other of ['1-12','1 / 12','1.12'])assert.equal(match('1/12',other),'Formatting variant');
+assert.equal(match('FA-104','FA104'),'Formatting variant');
+// A separator is neither swapped with a digit nor counted towards the five characters.
+assert.equal(match('123/45','1234/5'),'');assert.equal(match('12/34','12/43'),'');
+assert.equal(match('INV-2026/12345','INV 2026/12354'),'Possible transposition');
+console.log('PASS invoice separators');
