@@ -12,7 +12,7 @@ Can a smaller review queue hide more errors? This offline school prototype compa
 
 ## Timed review | 24 December 2026
 
-[Eight trial results (CSV)](Review_results.csv)
+[Contribution statement in Romanian](Clarificare_publica.pdf) · [Eight trial results (CSV)](Review_results.csv)
 
 | Review mode | Mean per list | Median per list | Fully correct lists |
 | --- | ---: | ---: | ---: |
